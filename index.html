@@ -38,15 +38,11 @@
 
   <section class="section wrap" id="video" aria-labelledby="video-title">
     <h2 id="video-title">Video</h2>
-    <p class="section-intro">PB-HOI jointly estimates hand pose, object geometry, and contact forces from video. The overview shows rigid and deformable interactions, annotation refinement, and reconstruction from monocular video.</p>
-
     <video id="paper-video" controls playsinline preload="none" poster="assets/images/paper-video-poster.webp" width="1920" height="1080" aria-label="PB-HOI overview video" style="display:block;width:100%;height:auto;border-radius:8px"><source src="assets/videos/overview.mp4" type="video/mp4"></video>
   </section>
 
   <section class="section wrap" id="method" aria-labelledby="method-title">
     <h2 id="method-title">Method overview</h2>
-    <p class="section-intro">Given an RGB-D sequence, we initialize the hand and object using 3D foundation models. All frames are optimized simultaneously using visual and physical constraints.</p>
-
     <figure class="pipeline-figure"><a href="assets/images/pipeline.webp" target="_blank" rel="noopener" aria-label="Open the pipeline figure at full resolution"><img src="assets/images/pipeline.webp" alt="PB-HOI pipeline from visual initialization to joint optimization and refined geometry with forces" loading="lazy" width="2600" height="1030"></a><figcaption>Overview of PB-HOI. Starting from visual hand and object estimates, we jointly refine geometry, motion, and contact forces using rendering and physics constraints. For deformable objects, an additional loss penalizes violations of local elastic force balance.</figcaption></figure>
   </section>
 
@@ -60,7 +56,7 @@
  <div class="motion-controls"><button class="play" disabled>Play</button><button class="step previous" title="Previous frame" aria-label="Previous frame">‹</button><button class="step next" title="Next frame" aria-label="Next frame">›</button><input type="range" class="timeline" min="0" max="1" value="0" aria-label="Frame" disabled><output class="frame-readout"></output><select class="speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
  </div><p class="viewer-help">Drag to rotate · scroll to zoom</p></div></div></section>
 <section class="section " id="deformable"><div class="wrap"><h2>Deformable interactions</h2>
-    <p class="section-intro">We reconstruct deformable object manipulation by introducing local elastic force balance. Hand poses, object deformation, and contact forces are estimated together as contacts form, slide, and release.</p>
+    <p class="section-intro">We reconstruct deformable object manipulation by introducing local elastic force balance. Hand poses, object deformation, and contact forces are estimated together.</p>
 <div class="motion-viewer" id="viewer-deformable" data-group="deformable">
  <div class="motion-choices" role="group" aria-label="Choose deformable sequence"></div>
  <div class="motion-card">
@@ -69,7 +65,7 @@
  <div class="motion-controls"><button class="play" disabled>Play</button><button class="step previous" title="Previous frame" aria-label="Previous frame">‹</button><button class="step next" title="Next frame" aria-label="Next frame">›</button><input type="range" class="timeline" min="0" max="1" value="0" aria-label="Frame" disabled><output class="frame-readout"></output><select class="speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
  </div><p class="viewer-help">Drag to rotate · scroll to zoom</p></div></div></section>
 <section class="section soft-band" id="dexycb"><div class="wrap"><h2>DexYCB annotation refinement</h2>
-    <p class="section-intro">We use PB-HOI to refine the released annotations of DexYCB. Starting from the annotated poses, we jointly refine hand and object trajectories and contact forces using RGB-D observations from eight cameras.</p>
+    <p class="section-intro">We use PB-HOI to refine the released annotations of DexYCB. Starting from the annotated poses, we jointly refine hand and object trajectories and contact forces using RGB-D observations from eight cameras. Results show  our method achieve more physcially realistic hand object interaction, with less floating and deep penetration artifacts.</p>
 <div class="motion-viewer" id="viewer-dexycb" data-group="dexycb">
  <div class="motion-choices" role="group" aria-label="Choose dexycb sequence"></div>
  <div class="motion-card">
@@ -78,7 +74,7 @@
  <div class="motion-controls"><button class="play" disabled>Play</button><button class="step previous" title="Previous frame" aria-label="Previous frame">‹</button><button class="step next" title="Next frame" aria-label="Next frame">›</button><input type="range" class="timeline" min="0" max="1" value="0" aria-label="Frame" disabled><output class="frame-readout"></output><select class="speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
  </div><p class="viewer-help">Drag to rotate · scroll to zoom</p></div></div></section>
 <section class="section " id="monocular"><div class="wrap"><h2>Monocular video</h2>
-    <p class="section-intro">PB-HOI also applies to in-the-wild videos using monocular depth estimation. In this three-ball tossing example, we refine hand poses and ball trajectories using visual observations and physics constraints.</p>
+    <p class="section-intro">PB-HOI also applies to in-the-wild videos using monocular depth estimation. Benifit from the physcis based optimization, PB-HOI achieves better physics consistency, with less deep penetration and more realistic ball trajectories under gravity.</p>
 <div class="motion-viewer" id="viewer-monocular" data-group="monocular">
  <div class="motion-choices" role="group" aria-label="Choose monocular sequence"></div>
  <div class="motion-card">
