@@ -7,14 +7,14 @@
   <meta property="og:description" content="Rigid and deformable hand–object reconstruction, contact forces, and annotation refinement.">
   <title>PB-HOI: Physics-based Reconstruction of Hand-Object Interaction</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <link rel="preload" href="assets/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
   <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.js","three/addons/controls/OrbitControls.js":"./assets/vendor/OrbitControls.js"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <section class="opening" aria-label="PB-HOI highlight video">
-  <video id="highlight-video" autoplay muted loop playsinline preload="auto" aria-label="RGB video, reconstructed hand–object interaction, and turtle deformation"><source src="assets/videos/highlight.mp4" type="video/mp4"></video>
+  <video id="highlight-video" autoplay muted loop playsinline preload="auto" aria-label="HO3D RGB video, reconstructed hand–object interaction, and contact forces"><source src="assets/videos/highlight.mp4?v=ho3d" type="video/mp4"></video>
   <a class="opening-explore" href="#main">Scroll to explore</a>
   <button class="opening-play" aria-label="Pause highlight video">Pause</button>
 </section>
@@ -25,6 +25,8 @@
     <div class="paper-links"><span class="button primary coming-soon" aria-disabled="true">Paper (coming soon)</span><span class="button coming-soon" aria-disabled="true">Code (coming soon)</span><a class="button" href="#video">Video</a><a class="button" href="#rigid">3D viewers</a></div>
   </section>
 
+  <section class="section abstract-section" id="abstract" aria-labelledby="abstract-title"><div class="text-wrap"><h2 id="abstract-title">Abstract</h2><p id="paper-abstract">High-fidelity reconstruction of hand-object interactions (HOI) from video is useful in many applications including robot policy learning, task understanding, and dataset annotation. Existing vision-based reconstruction methods generate non-physical artifacts including interpenetration, contact sliding, and phantom forces. This paper presents PB-HOI, a physics-based optimization approach to regularize vision-based HOI reconstruction, which jointly estimates 3D hand pose, object geometry, and contact forces. The key insight is that appearance, geometry, and forces constrain one another: geometry determines where contact can occur, while physics constrains the forces that explain observed motion and deformation. The proposed method jointly optimizes for rendering loss, penetration, deformation energy, force balance, and force validity terms. Experimental results show that our approach reconstructs HOI more accurately than state-of-the-art vision-based methods in tracking rigid and deformable objects from RGB-D videos. PB-HOI also reduces artifacts found in “ground truth” annotations in the widely used DexYCB HOI dataset.</p></div></section>
+
   <section class="wrap hero-results" aria-label="Interactive PB-HOI results"><div class="motion-viewer" id="viewer-hero" data-group="hero">
  <div class="motion-choices" role="group" aria-label="Choose hero sequence"></div>
  <div class="motion-card">
@@ -32,40 +34,52 @@
  <div class="motion-content"><figure class="rgb-panel"><figcaption>Input</figcaption><img alt="Selected input RGB frame" width="640" height="480"></figure><div class="model-panels"></div><div class="motion-loading" role="status">Loading 3D sequence…</div></div>
  <div class="motion-controls"><button class="play" disabled>Play</button><button class="step previous" title="Previous frame" aria-label="Previous frame">‹</button><button class="step next" title="Next frame" aria-label="Next frame">›</button><input type="range" class="timeline" min="0" max="1" value="0" aria-label="Frame" disabled><output class="frame-readout"></output><select class="speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
  </div><p class="viewer-help">Drag to rotate · scroll to zoom</p></div></section>
-<section class="section abstract-section" id="abstract" aria-labelledby="abstract-title"><div class="text-wrap"><h2 id="abstract-title">Abstract</h2><p id="paper-abstract">High-fidelity reconstruction of hand-object interactions (HOI) from video is useful in many applications including robot policy learning, task understanding, and dataset annotation. Existing vision-based reconstruction methods generate non-physical artifacts including interpenetration, contact sliding, and phantom forces. This paper presents PB-HOI, a physics-based optimization approach to regularize vision-based HOI reconstruction, which jointly estimates 3D hand pose, object geometry, and contact forces. The key insight is that appearance, geometry, and forces constrain one another: geometry determines where contact can occur, while physics constrains the forces that explain observed motion and deformation. The proposed method jointly optimizes for rendering loss, penetration, deformation energy, force balance, and force validity terms. Experimental results show that our approach reconstructs HOI more accurately than state-of-the-art vision-based methods in tracking rigid and deformable objects from RGB-D videos. PB-HOI also reduces artifacts found in “ground truth” annotations in the widely used DexYCB HOI dataset.</p></div></section>
+
 
   <section class="section wrap" id="video" aria-labelledby="video-title">
     <h2 id="video-title">Video</h2>
+    <p class="section-intro">PB-HOI jointly estimates hand pose, object geometry, and contact forces from video. The overview shows rigid and deformable interactions, annotation refinement, and reconstruction from monocular video.</p>
+
     <video id="paper-video" controls playsinline preload="none" poster="assets/images/paper-video-poster.webp" width="1920" height="1080" aria-label="PB-HOI overview video" style="display:block;width:100%;height:auto;border-radius:8px"><source src="assets/videos/overview.mp4" type="video/mp4"></video>
   </section>
 
   <section class="section wrap" id="method" aria-labelledby="method-title">
     <h2 id="method-title">Method overview</h2>
+    <p class="section-intro">Given an RGB-D sequence, we initialize the hand and object using 3D foundation models. All frames are optimized simultaneously using visual and physical constraints.</p>
+
     <figure class="pipeline-figure"><a href="assets/images/pipeline.webp" target="_blank" rel="noopener" aria-label="Open the pipeline figure at full resolution"><img src="assets/images/pipeline.webp" alt="PB-HOI pipeline from visual initialization to joint optimization and refined geometry with forces" loading="lazy" width="2600" height="1030"></a><figcaption>Overview of PB-HOI. Starting from visual hand and object estimates, we jointly refine geometry, motion, and contact forces using rendering and physics constraints. For deformable objects, an additional loss penalizes violations of local elastic force balance.</figcaption></figure>
   </section>
 
-  <section class="section soft-band" id="rigid"><div class="wrap"><h2>HO3D</h2><div class="motion-viewer" id="viewer-rigid" data-group="rigid">
+  <section class="section soft-band" id="rigid"><div class="wrap"><h2>HO3D</h2>
+    <p class="section-intro">We evaluate PB-HOI on HO3D-v3 against existing hand–object reconstruction methods. Starting from SAM 3D and HaMeR estimates, we jointly refine hand poses, object geometry and motion, and contact forces. The visualization also shows dense forces on the object and contact pressure on the hand.</p>
+<div class="motion-viewer" id="viewer-rigid" data-group="rigid">
  <div class="motion-choices" role="group" aria-label="Choose rigid sequence"></div>
  <div class="motion-card">
  <div class="motion-toolbar"><label class="comparison-select" hidden>Compare with <select aria-label="Comparison method"></select></label><div class="motion-modes" role="group" aria-label="Visualization"></div><div class="view-actions"><label><input type="checkbox" class="hands-toggle" checked> Hands</label><label class="trajectory-option" hidden><input type="checkbox" class="trajectory-toggle" checked> Trajectories</label><button class="reset" title="Reset view">Reset view</button><button class="fullscreen" aria-label="Fullscreen viewer">⛶</button></div></div>
  <div class="motion-content"><figure class="rgb-panel"><figcaption>Input</figcaption><img alt="Selected input RGB frame" width="640" height="480"></figure><div class="model-panels"></div><div class="motion-loading" role="status">Loading 3D sequence…</div></div>
  <div class="motion-controls"><button class="play" disabled>Play</button><button class="step previous" title="Previous frame" aria-label="Previous frame">‹</button><button class="step next" title="Next frame" aria-label="Next frame">›</button><input type="range" class="timeline" min="0" max="1" value="0" aria-label="Frame" disabled><output class="frame-readout"></output><select class="speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
  </div><p class="viewer-help">Drag to rotate · scroll to zoom</p></div></div></section>
-<section class="section " id="deformable"><div class="wrap"><h2>Deformable interactions</h2><div class="motion-viewer" id="viewer-deformable" data-group="deformable">
+<section class="section " id="deformable"><div class="wrap"><h2>Deformable interactions</h2>
+    <p class="section-intro">We reconstruct deformable object manipulation by introducing local elastic force balance. Hand poses, object deformation, and contact forces are estimated together as contacts form, slide, and release.</p>
+<div class="motion-viewer" id="viewer-deformable" data-group="deformable">
  <div class="motion-choices" role="group" aria-label="Choose deformable sequence"></div>
  <div class="motion-card">
  <div class="motion-toolbar"><label class="comparison-select" hidden>Compare with <select aria-label="Comparison method"></select></label><div class="motion-modes" role="group" aria-label="Visualization"></div><div class="view-actions"><label><input type="checkbox" class="hands-toggle" checked> Hands</label><label class="trajectory-option" hidden><input type="checkbox" class="trajectory-toggle" checked> Trajectories</label><button class="reset" title="Reset view">Reset view</button><button class="fullscreen" aria-label="Fullscreen viewer">⛶</button></div></div>
  <div class="motion-content"><figure class="rgb-panel"><figcaption>Input</figcaption><img alt="Selected input RGB frame" width="640" height="480"></figure><div class="model-panels"></div><div class="motion-loading" role="status">Loading 3D sequence…</div></div>
  <div class="motion-controls"><button class="play" disabled>Play</button><button class="step previous" title="Previous frame" aria-label="Previous frame">‹</button><button class="step next" title="Next frame" aria-label="Next frame">›</button><input type="range" class="timeline" min="0" max="1" value="0" aria-label="Frame" disabled><output class="frame-readout"></output><select class="speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
  </div><p class="viewer-help">Drag to rotate · scroll to zoom</p></div></div></section>
-<section class="section soft-band" id="dexycb"><div class="wrap"><h2>DexYCB annotation refinement</h2><div class="motion-viewer" id="viewer-dexycb" data-group="dexycb">
+<section class="section soft-band" id="dexycb"><div class="wrap"><h2>DexYCB annotation refinement</h2>
+    <p class="section-intro">We use PB-HOI to refine the released annotations of DexYCB. Starting from the annotated poses, we jointly refine hand and object trajectories and contact forces using RGB-D observations from eight cameras.</p>
+<div class="motion-viewer" id="viewer-dexycb" data-group="dexycb">
  <div class="motion-choices" role="group" aria-label="Choose dexycb sequence"></div>
  <div class="motion-card">
  <div class="motion-toolbar"><label class="comparison-select" hidden>Compare with <select aria-label="Comparison method"></select></label><div class="motion-modes" role="group" aria-label="Visualization"></div><div class="view-actions"><label><input type="checkbox" class="hands-toggle" checked> Hands</label><label class="trajectory-option" hidden><input type="checkbox" class="trajectory-toggle" checked> Trajectories</label><button class="reset" title="Reset view">Reset view</button><button class="fullscreen" aria-label="Fullscreen viewer">⛶</button></div></div>
  <div class="motion-content"><figure class="rgb-panel"><figcaption>Input</figcaption><img alt="Selected input RGB frame" width="640" height="480"></figure><div class="model-panels"></div><div class="motion-loading" role="status">Loading 3D sequence…</div></div>
  <div class="motion-controls"><button class="play" disabled>Play</button><button class="step previous" title="Previous frame" aria-label="Previous frame">‹</button><button class="step next" title="Next frame" aria-label="Next frame">›</button><input type="range" class="timeline" min="0" max="1" value="0" aria-label="Frame" disabled><output class="frame-readout"></output><select class="speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
  </div><p class="viewer-help">Drag to rotate · scroll to zoom</p></div></div></section>
-<section class="section " id="monocular"><div class="wrap"><h2>Monocular video</h2><div class="motion-viewer" id="viewer-monocular" data-group="monocular">
+<section class="section " id="monocular"><div class="wrap"><h2>Monocular video</h2>
+    <p class="section-intro">PB-HOI also applies to in-the-wild videos using monocular depth estimation. In this three-ball tossing example, we refine hand poses and ball trajectories using visual observations and physics constraints.</p>
+<div class="motion-viewer" id="viewer-monocular" data-group="monocular">
  <div class="motion-choices" role="group" aria-label="Choose monocular sequence"></div>
  <div class="motion-card">
  <div class="motion-toolbar"><label class="comparison-select" hidden>Compare with <select aria-label="Comparison method"></select></label><div class="motion-modes" role="group" aria-label="Visualization"></div><div class="view-actions"><label><input type="checkbox" class="hands-toggle" checked> Hands</label><label class="trajectory-option" hidden><input type="checkbox" class="trajectory-toggle" checked> Trajectories</label><button class="reset" title="Reset view">Reset view</button><button class="fullscreen" aria-label="Fullscreen viewer">⛶</button></div></div>
